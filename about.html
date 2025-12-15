@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — My Portfolio</title>
+    <link rel="stylesheet" href="Outline/home/style.css">
+    <meta name="description" content="About — Personal portfolio">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">MyPortfolio</a>
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact Me</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section about">
+            <div class="wrap">
+                <div class="about-left">
+                    <h2>About Me</h2>
+                    <p>I’m a developer with experience in building modern web applications using HTML, CSS, and JavaScript. I enjoy turning designs into fast, accessible sites and learning new tools.</p>
+                    <ul class="about-list">
+                        <li>HTML & CSS (BEM, responsive design)</li>
+                        <li>JavaScript (ES6+, frameworks)</li>
+                        <li>Accessibility & Performance</li>
+                    </ul>
+                </div>
+                <div class="about-right">
+                    <div class="profile-photo" role="img" aria-label="Profile photo placeholder"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-left">© <span id="year"></span> Jane Doe</div>
+            <div class="footer-right"><a href="#" class="link">GitHub</a><a href="#" class="link">LinkedIn</a></div>
+        </div>
+    </footer>
+
+    <script>
+        (function(){
+            const btn = document.querySelector('.nav-toggle');
+            const links = document.querySelector('.nav-links');
+            btn.addEventListener('click', function(){
+                const expanded = btn.classList.toggle('open');
+                links.classList.toggle('open');
+                btn.setAttribute('aria-expanded', expanded);
+            });
+            links.addEventListener('click', function(e){
+                if(e.target.tagName === 'A'){
+                    links.classList.remove('open');
+                    btn.classList.remove('open');
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        })();
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

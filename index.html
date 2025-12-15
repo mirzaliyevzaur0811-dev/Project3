@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home — My Portfolio</title>
+    <link rel="stylesheet" href="Outline/home/style.css">
+    <meta name="description" content="Personal portfolio — projects, about me, and contact">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">MyPortfolio</a>
+
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span class="hamburger"></span>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact Me</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="wrap">
+                <div class="hero-text">
+                    <h1>Hi, I'm Jane Doe — a Front-end Developer</h1>
+                    <p>Crafting accessible, responsive interfaces with a focus on performance and delightful UX. I build web apps, components, and design systems.</p>
+                    <div class="hero-cta">
+                        <a class="btn primary" href="#projects">View Projects</a>
+                        <a class="btn" href="#contact">Contact Me</a>
+                    </div>
+                </div>
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="card-placeholder">Portfolio</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section about">
+            <div class="wrap">
+                <div class="about-left">
+                    <h2>About Me</h2>
+                    <p>I’m a developer with experience in building modern web applications using HTML, CSS, and JavaScript. I enjoy turning designs into fast, accessible sites and learning new tools.</p>
+                    <ul class="about-list">
+                        <li>HTML & CSS (BEM, responsive design)</li>
+                        <li>JavaScript (ES6+, frameworks)</li>
+                        <li>Accessibility & Performance</li>
+                    </ul>
+                </div>
+                <div class="about-right">
+                    <div class="profile-photo" role="img" aria-label="Profile photo placeholder"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section projects">
+            <div class="wrap">
+                <h2>Selected Projects</h2>
+                <p class="lead">A few projects that showcase my work — UI implementations, small apps, and prototypes.</p>
+
+                <div class="grid projects-grid">
+                    <article class="project-card">
+                        <div class="proj-thumb">
+                               <img class="project1" src="Outline/home/objects/pro1.jpg" alt="Project 1"></div>
+                        <h3>Project One</h3>
+                        <p>Single-page app with client-side routing and responsive layouts.</p>
+                     
+                        <div class="card-actions"><a href="#" class="link">Live</a> · <a href="#" class="link">Code</a></div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="proj-thumb">Design</div>
+                        <h3>Project Two</h3>
+                        <p>Design system for consistent UI components and tokens.</p>
+                        <div class="card-actions"><a href="#" class="link">Live</a> · <a href="#" class="link">Code</a></div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="proj-thumb">Tool</div>
+                        <h3>Project Three</h3>
+                        <p>Small tooling project focused on developer ergonomics and automation.</p>
+                        <div class="card-actions"><a href="#" class="link">Live</a> · <a href="#" class="link">Code</a></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact">
+            <div class="wrap">
+                <h2>Contact Me</h2>
+                <p class="lead">Interested in working together? Send a message and I’ll get back to you.</p>
+
+                <form id="contactForm" class="contact-form" novalidate>
+                    <div class="form-row">
+                        <label for="name">Name</label>
+                        <input id="name" name="name" type="text" required placeholder="Your name">
+                    </div>
+                    <div class="form-row">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" required placeholder="you@example.com">
+                    </div>
+                    <div class="form-row">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="How can I help?"></textarea>
+                    </div>
+                    <div class="form-row actions">
+                        <button type="submit" class="btn primary">Send Message</button>
+                        <button type="button" class="btn" id="mailtoFallback">Open Email</button>
+                    </div>
+                    <div id="formStatus" class="form-status" aria-live="polite"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-left">© <span id="year"></span> Jane Doe</div>
+            <div class="footer-right">
+                <a href="#" class="link">GitHub</a>
+                <a href="#" class="link">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile nav toggle behavior and ARIA updates
+        (function(){
+            const btn = document.querySelector('.nav-toggle');
+            const links = document.querySelector('.nav-links');
+            btn.addEventListener('click', function(){
+                const expanded = btn.classList.toggle('open');
+                links.classList.toggle('open');
+                btn.setAttribute('aria-expanded', expanded);
+            });
+            // Close menu when a link is clicked (mobile)
+            links.addEventListener('click', function(e){
+                if(e.target.tagName === 'A'){
+                    links.classList.remove('open');
+                    btn.classList.remove('open');
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        })();
+
+        // Contact form basic validation + fallback
+        (function(){
+            const form = document.getElementById('contactForm');
+            const status = document.getElementById('formStatus');
+            const mailBtn = document.getElementById('mailtoFallback');
+            form.addEventListener('submit', function(e){
+                e.preventDefault();
+                status.textContent = '';
+                const name = form.name.value.trim();
+                const email = form.email.value.trim();
+                const message = form.message.value.trim();
+                if(!name || !email || !message){
+                    status.textContent = 'Please fill in all fields.';
+                    status.classList.add('error');
+                    return;
+                }
+                // Simulate submission success
+                status.textContent = 'Thanks! Your message was sent (simulated).';
+                status.classList.remove('error');
+                status.classList.add('success');
+                form.reset();
+            });
+            mailBtn.addEventListener('click', function(){
+                const subject = encodeURIComponent('Inquiry from portfolio');
+                window.location.href = `mailto:you@example.com?subject=${subject}`;
+            });
+        })();
+
+        // Set copyright year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Smooth in-page scrolling for keyboard/mouse users
+        document.documentElement.style.scrollBehavior = 'smooth';
+    </script>
+</body>
+</html>
